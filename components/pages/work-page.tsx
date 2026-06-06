@@ -51,12 +51,14 @@ const BENTO: BentoItem[] = [
 
 const CASE_STUDIES = [
   {
+    slug: 'tarie',
     title: 'Tarié — Governance Intelligence Layer',
     description:
       'Designing the civic infrastructure that lets citizens generate data and forces governments to listen.',
     tags: ['Systems Design', 'Product Strategy', 'Civic Tech'],
   },
   {
+    slug: 'kuda',
     title: 'Kuda — Retail Banking Redesign',
     description:
       'Re-architecting onboarding and statements to lift retention and conversion across millions of users.',
@@ -64,7 +66,11 @@ const CASE_STUDIES = [
   },
 ]
 
-export function WorkPage() {
+export function WorkPage({
+  onOpenCase,
+}: {
+  onOpenCase?: (slug: string) => void
+}) {
   return (
     <PageShell>
       {/* Overview */}
@@ -135,10 +141,11 @@ export function WorkPage() {
         </h2>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {CASE_STUDIES.map((cs) => (
-            <a
+            <button
               key={cs.title}
-              href="#"
-              className="group flex flex-col justify-between rounded-2xl border border-border bg-card p-8 transition-colors hover:bg-accent"
+              type="button"
+              onClick={() => onOpenCase?.(cs.slug)}
+              className="group flex flex-col justify-between rounded-2xl border border-border bg-card p-8 text-left transition-colors hover:bg-accent"
             >
               <div>
                 <div className="flex items-start justify-between gap-4">
@@ -161,7 +168,7 @@ export function WorkPage() {
                   </span>
                 ))}
               </div>
-            </a>
+            </button>
           ))}
         </div>
       </div>
