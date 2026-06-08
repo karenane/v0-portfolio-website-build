@@ -4,6 +4,7 @@ import { ArrowLeft } from 'lucide-react'
 import { getCaseStudy } from './data'
 import { MediaTheater } from './media-theater'
 import { CaseBlock } from './case-blocks'
+import { TarieCaseStudy } from './tarie-case-study'
 
 export function CaseStudyPage({
   slug,
@@ -12,6 +13,10 @@ export function CaseStudyPage({
   slug: string
   onBack: () => void
 }) {
+  if (slug === 'tarie') {
+    return <TarieCaseStudy onBack={onBack} />
+  }
+
   const study = getCaseStudy(slug)
 
   if (!study) {
